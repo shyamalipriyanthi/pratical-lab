@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#241744">
+<title>Practical Lab — Coming Soon | Shyamali Priyanthi Classes</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧪</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Gemunu+Libre:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#FFD166;
+  --cream:#FFF8E7;
+  --wood-shadow:0 3px 0 #3a1f0b,0 6px 14px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#111722}
+body{
+  font-family:"Gemunu Libre","Fredoka",system-ui,sans-serif;
+  color:var(--cream);
+  user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+html[lang="en"] body{font-family:"Fredoka","Gemunu Libre",system-ui,sans-serif}
+
+/* Full-screen seamless looping treehouse video */
+.bg-video{
+  position:fixed;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center;
+  z-index:0;
+}
+.bg-vignette{
+  position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:
+    radial-gradient(circle at 52% 44%,rgba(255,214,102,.04) 0%,rgba(12,18,30,.28) 70%,rgba(8,10,20,.68) 100%),
+    linear-gradient(180deg,rgba(10,14,26,.35) 0%,transparent 28%,transparent 65%,rgba(10,12,24,.58) 100%);
+}
+
+/* Rising magic fireflies canvas */
+#magic{
+  position:fixed;inset:0;width:100%;height:100%;
+  z-index:2;pointer-events:none;
+}
+
+/* Top bar floating pills */
+.topbar{
+  position:fixed;top:16px;left:16px;right:16px;z-index:20;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  flex-wrap:wrap;
+}
+.pill-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:9px 18px;border-radius:999px;
+  background:rgba(24,18,46,.76);
+  backdrop-filter:blur(8px);
+  border:2px solid rgba(255,209,102,.48);
+  color:#fff;text-decoration:none;
+  font-size:17px;font-weight:700;cursor:pointer;
+  box-shadow:0 8px 22px rgba(0,0,0,.28);
+  transition:transform .16s ease,background .16s ease;
+}
+html[lang="en"] .pill-btn{font-size:14.5px}
+.pill-btn:hover{transform:translateY(-2px);background:rgba(46,32,88,.88)}
+.lang-toggle{
+  display:inline-flex;padding:3px;border-radius:999px;
+  background:rgba(24,18,46,.76);
+  backdrop-filter:blur(8px);
+  border:2px solid rgba(255,209,102,.48);
+}
+.lang-toggle button{
+  border:0;background:none;color:rgba(255,255,255,.78);
+  font-family:inherit;font-size:15px;font-weight:700;
+  padding:5px 13px;border-radius:999px;cursor:pointer;
+  transition:all .15s;
+}
+.lang-toggle button.on{background:var(--gold);color:#2d1c00}
+
+/* Top-center bouncy cartoon badge */
+.story-pill{
+  position:fixed;top:72px;left:50%;transform:translateX(-50%);
+  z-index:10;text-align:center;pointer-events:none;
+  max-width:92vw;
+}
+.story-pill span{
+  display:inline-block;
+  padding:7px 20px;border-radius:999px;
+  background:linear-gradient(135deg,#7952D9,#FF6B9D);
+  border:2.5px solid #fff;
+  color:#fff;font-size:clamp(18px,2.4vw,24px);font-weight:800;
+  letter-spacing:.3px;
+  box-shadow:0 8px 24px rgba(0,0,0,.35);
+  animation:gentleBob 3.6s ease-in-out infinite;
+}
+html[lang="en"] .story-pill span{font-size:clamp(14.5px,2vw,18px)}
+
+/* Floating glowing elements (1.png - 5.png & child 1.png) */
+.floater{
+  position:fixed;z-index:6;cursor:pointer;
+  transition:transform .2s ease;
+  will-change:transform;
+}
+.floater img{
+  display:block;width:100%;height:auto;
+  pointer-events:none;
+}
+.floater:active{transform:scale(.92)!important}
+
+.f-1{
+  width:clamp(88px,10.5vw,138px);
+  top:17%;right:7%;
+  filter:drop-shadow(0 0 18px rgba(176,102,255,.92)) drop-shadow(0 0 34px rgba(255,190,90,.6));
+  animation:floatA 4.6s ease-in-out infinite;
+}
+.f-2{
+  width:clamp(74px,8.6vw,116px);
+  top:36%;left:5%;
+  filter:drop-shadow(0 0 16px rgba(255,140,95,.95)) drop-shadow(0 0 30px rgba(255,209,102,.55));
+  animation:floatB 4.2s ease-in-out infinite;
+}
+.f-3{
+  width:clamp(82px,9.6vw,126px);
+  top:14%;left:15%;
+  filter:drop-shadow(0 0 18px rgba(84,184,245,.95)) drop-shadow(0 0 32px rgba(121,82,217,.65));
+  animation:floatC 5.1s ease-in-out infinite;
+}
+.f-4{
+  width:clamp(80px,9.2vw,122px);
+  top:43%;right:14%;
+  filter:drop-shadow(0 0 18px rgba(54,225,215,.92)) drop-shadow(0 0 32px rgba(255,107,157,.6));
+  animation:floatA 4.9s ease-in-out infinite;
+}
+.f-5{
+  width:clamp(74px,8.4vw,112px);
+  top:13%;right:23%;
+  filter:drop-shadow(0 0 18px rgba(190,100,255,.95)) drop-shadow(0 0 34px rgba(84,184,245,.7));
+  animation:floatB 4.4s ease-in-out infinite;
+}
+.f-child{
+  width:clamp(145px,18vw,250px);
+  right:clamp(10px,3vw,36px);
+  bottom:clamp(46px,6vw,58px);
+  z-index:11;
+  filter:drop-shadow(0 12px 26px rgba(0,0,0,.45)) drop-shadow(0 0 22px rgba(54,225,215,.45));
+  animation:gentleBob 3.8s ease-in-out infinite;
+}
+
+@keyframes floatA{
+  0%,100%{transform:translateY(0) rotate(-5deg)}
+  50%{transform:translateY(-16px) rotate(4deg)}
+}
+@keyframes floatB{
+  0%,100%{transform:translateY(0) rotate(5deg)}
+  50%{transform:translateY(-14px) rotate(-6deg)}
+}
+@keyframes floatC{
+  0%,100%{transform:translateY(0) rotate(-4deg)}
+  50%{transform:translateY(-18px) rotate(5deg)}
+}
+@keyframes gentleBob{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+}
+
+/* Floating Wooden Signboard — bottom-left */
+.sign-wrap{
+  position:fixed;
+  left:clamp(12px,3.2vw,42px);
+  bottom:clamp(-10px,1vw,8px);
+  z-index:12;
+  width:clamp(245px,30vw,365px);
+  transform-origin:center bottom;
+  animation:signFloat 5s ease-in-out infinite;
+  filter:drop-shadow(0 16px 28px rgba(0,0,0,.5));
+}
+@keyframes signFloat{
+  0%,100%{transform:translateY(0) rotate(-1.5deg)}
+  50%{transform:translateY(-10px) rotate(1.3deg)}
+}
+.sign-img{width:100%;height:auto;display:block}
+.sign-text{
+  position:absolute;
+  top:17%;left:8%;right:8%;height:46%;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;line-height:1.12;
+  pointer-events:none;
+}
+.sign-title{
+  font-size:clamp(21px,2.7vw,33px);
+  font-weight:800;
+  color:#FFF4C2;
+  text-shadow:var(--wood-shadow);
+  letter-spacing:.3px;
+}
+html[lang="en"] .sign-title{font-size:clamp(18px,2.2vw,26px)}
+.sign-sub{
+  margin-top:4px;
+  font-size:clamp(16px,1.9vw,22px);
+  font-weight:700;
+  color:#FFD166;
+  text-shadow:0 2px 0 #3a1f0b,0 4px 10px rgba(0,0,0,.5);
+}
+html[lang="en"] .sign-sub{font-size:clamp(13.5px,1.5vw,17px)}
+
+/* Building status pill — bottom-center/right */
+.status-chip{
+  position:fixed;right:20px;bottom:14px;z-index:15;
+  display:flex;align-items:center;gap:10px;
+  padding:8px 16px;border-radius:999px;
+  background:rgba(20,16,40,.84);
+  backdrop-filter:blur(8px);
+  border:2px solid rgba(54,201,176,.55);
+  color:#fff;
+  font-size:16px;font-weight:700;
+  box-shadow:0 10px 26px rgba(0,0,0,.35);
+}
+html[lang="en"] .status-chip{font-size:13.5px}
+.pulse-dot{
+  width:9px;height:9px;border-radius:50%;
+  background:#36C9B0;
+  box-shadow:0 0 12px #36C9B0;
+  animation:pulseDot 1.6s ease-in-out infinite;
+}
+@keyframes pulseDot{
+  0%,100%{transform:scale(1);opacity:1}
+  50%{transform:scale(1.35);opacity:.65}
+}
+
+/* Interactive tap teaser bubble */
+.toast{
+  position:fixed;left:50%;top:128px;transform:translateX(-50%) translateY(-8px);
+  z-index:30;padding:10px 20px;border-radius:999px;
+  background:rgba(28,18,54,.94);
+  border:2.5px solid var(--gold);
+  color:#fff;font-size:18px;font-weight:700;
+  box-shadow:0 12px 30px rgba(0,0,0,.45);
+  opacity:0;pointer-events:none;text-align:center;max-width:90vw;
+  transition:opacity .22s ease,transform .22s ease;
+}
+html[lang="en"] .toast{font-size:15px}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Sparkle pop on click */
+.spark{
+  position:fixed;z-index:25;pointer-events:none;
+  font-size:20px;
+  animation:sparkPop .8s ease-out forwards;
+}
+@keyframes sparkPop{
+  0%{transform:translate(-50%,-50%) scale(.4);opacity:1}
+  100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.2);opacity:0}
+}
+
+/* Mobile polish */
+@media(max-width:760px){
+  .story-pill{top:68px}
+  .f-1{top:18%;right:4%;width:72px}
+  .f-2{top:35%;left:3%;width:60px}
+  .f-3{top:18%;left:5%;width:68px}
+  .f-4{top:36%;right:4%;width:64px}
+  .f-5{top:27%;left:42%;width:58px}
+  .f-child{width:130px;right:8px;bottom:145px}
+  .sign-wrap{
+    left:50%;transform:translateX(-50%);
+    bottom:-8px;width:min(285px,80vw);
+    animation:signFloatMob 5s ease-in-out infinite;
+  }
+  .status-chip{display:none}
+  .toast{top:120px}
+}
+@keyframes signFloatMob{
+  0%,100%{transform:translateX(-50%) translateY(0) rotate(-1.2deg)}
+  50%{transform:translateX(-50%) translateY(-8px) rotate(1.2deg)}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- Seamless looping treehouse background video -->
+<video class="bg-video" autoplay muted loop playsinline poster="treehouse-poster.jpg">
+  <source src="treehouse-loop.mp4" type="video/mp4">
+</video>
+<div class="bg-vignette" aria-hidden="true"></div>
+<canvas id="magic" aria-hidden="true"></canvas>
+
+<!-- Top navigation controls -->
+<div class="topbar">
+  <a class="pill-btn" href="https://shyamalipriyanthi.github.io/shyamali-lms/">
+    <span id="backTxt">← පන්ති වෙත ආපසු</span>
+  </a>
+  <div class="lang-toggle" role="group" aria-label="Language">
+    <button type="button" data-lang="si" class="on">සිංහල</button>
+    <button type="button" data-lang="en">English</button>
+  </div>
+</div>
+
+<!-- Top-center story teaser pill -->
+<div class="story-pill">
+  <span id="heroPill">✨ රහස් කතන්දර ගමක් හැදෙමින් පවතී!</span>
+</div>
+
+<!-- New floating elements using your exact filenames -->
+<div class="floater f-1" data-msg="b1" role="button" tabindex="0" aria-label="Magic Books 1">
+  <img src="1.png" alt="Floating magic books">
+</div>
+<div class="floater f-2" data-msg="b2" role="button" tabindex="0" aria-label="Chemistry Book">
+  <img src="2.png" alt="Chemistry book">
+</div>
+<div class="floater f-3" data-msg="b3" role="button" tabindex="0" aria-label="Story Books">
+  <img src="3.png" alt="Open story books">
+</div>
+<div class="floater f-4" data-msg="b4" role="button" tabindex="0" aria-label="Bubble Books">
+  <img src="4.png" alt="Bubble magic books">
+</div>
+<div class="floater f-5" data-msg="b5" role="button" tabindex="0" aria-label="Gem Book">
+  <img src="5.png" alt="Glowing gem book">
+</div>
+<div class="floater f-child" data-msg="child" role="button" tabindex="0" aria-label="Young Scientist">
+  <img src="child%201.png" alt="Young scientist experimenting">
+</div>
+
+<!-- Floating wooden signboard (bottom-left) -->
+<div class="sign-wrap">
+  <img class="sign-img" src="signboard.png" alt="Wooden signboard">
+  <div class="sign-text">
+    <div class="sign-title" id="signTitle">අලුත් ගමක්<br>හැදෙමින් පවතී!</div>
+    <div class="sign-sub" id="signSub">ළඟදීම එනවා… 🚀</div>
+  </div>
+</div>
+
+<!-- Animated building progress chip (bottom-right) -->
+<div class="status-chip">
+  <span class="pulse-dot"></span>
+  <span id="statusTxt">ගස්වැල් හා නිවාස සකසමින්…</span>
+</div>
+
+<div id="toast" class="toast" role="status"></div>
+
+<script>
+const TEXT = {
+  si: {
+    back: "← පන්ති වෙත ආපසු",
+    heroPill: "✨ රහස් කතන්දර ගමක් හැදෙමින් පවතී!",
+    signTitle: "අලුත් ගමක්<br>හැදෙමින් පවතී!",
+    signSub: "ළඟදීම එනවා… 🚀",
+    steps: [
+      "ගස්වැල් හා නිවාස සකසමින්…",
+      "ප්‍රායෝගික පරීක්ෂණ මිශ්‍ර කරමින්…",
+      "රහස් කතන්දර සඟවමින්…"
+    ],
+    msgs: {
+      b1: "📖 අලුත් ඉගෙනුම් වික්‍රමයක් ළඟදීම!",
+      b2: "🧪 රසායන විද්‍යා පරීක්ෂණ රැසක් සූදානම් වෙමින්!",
+      b3: "☁️ සෑම තැනකම රහස් කතාවක් සැඟවිලා!",
+      b4: "🫧 සෙල්ලමෙන් ඉගෙන ගන්න ලෑස්ති වෙන්න!",
+      b5: "💎 3, 4 සහ 5 ශ්‍රේණිවලට විශේෂ ලෝකයක්!",
+      child: "👩‍🔬 ආයුබෝවන්! මම තවමත් පරීක්ෂණ හදනවා… ළඟදීම හමුවෙමු!"
+    }
+  },
+  en: {
+    back: "← Back to Classes",
+    heroPill: "✨ A Secret Story Village is Being Built!",
+    signTitle: "New Village<br>Coming Soon!",
+    signSub: "Get ready to explore… 🚀",
+    steps: [
+      "Building treehouses & paths…",
+      "Mixing magic experiments…",
+      "Hiding secret stories…"
+    ],
+    msgs: {
+      b1: "📖 A brand-new learning adventure is coming!",
+      b2: "🧪 Fun chemistry experiments are brewing!",
+      b3: "☁️ Every spot in this village hides a story!",
+      b4: "🫧 Get ready to learn by playing & exploring!",
+      b5: "💎 A magical world for Grades 3, 4 & 5!",
+      child: "👩‍🔬 Hi! I'm still mixing the experiments… see you soon!"
+    }
+  }
+};
+
+let lang = "si", stepIdx = 0, toastTimer;
+try { if (localStorage.getItem("lab_lang") === "en") lang = "en"; } catch (_) {}
+
+function applyLang(l) {
+  lang = l;
+  try { localStorage.setItem("lab_lang", l); } catch (_) {}
+  document.documentElement.lang = l;
+  document.querySelectorAll("[data-lang]").forEach(b => b.classList.toggle("on", b.dataset.lang === l));
+  const t = TEXT[l];
+  document.getElementById("backTxt").textContent = t.back;
+  document.getElementById("heroPill").textContent = t.heroPill;
+  document.getElementById("signTitle").innerHTML = t.signTitle;
+  document.getElementById("signSub").textContent = t.signSub;
+  document.getElementById("statusTxt").textContent = t.steps[stepIdx % t.steps.length];
+}
+applyLang(lang);
+
+document.querySelectorAll("[data-lang]").forEach(b => {
+  b.addEventListener("click", () => applyLang(b.dataset.lang));
+});
+
+setInterval(() => {
+  stepIdx = (stepIdx + 1) % 3;
+  document.getElementById("statusTxt").textContent = TEXT[lang].steps[stepIdx];
+}, 3200);
+
+/* Sparkles + teaser toast when kids tap elements */
+const toastEl = document.getElementById("toast");
+function showToast(txt) {
+  toastEl.textContent = txt;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2900);
+}
+function burst(x, y) {
+  const icons = ["✨", "⭐", "💫", "🌟"];
+  for (let i = 0; i < 6; i++) {
+    const s = document.createElement("span");
+    s.className = "spark";
+    s.textContent = icons[i % icons.length];
+    const ang = (Math.PI * 2 * i) / 6 + Math.random() * 0.4;
+    const dist = 36 + Math.random() * 44;
+    s.style.left = x + "px";
+    s.style.top = y + "px";
+    s.style.setProperty("--dx", Math.cos(ang) * dist + "px");
+    s.style.setProperty("--dy", Math.sin(ang) * dist + "px");
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 820);
+  }
+}
+document.querySelectorAll(".floater").forEach(el => {
+  const trigger = () => {
+    const r = el.getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top + r.height / 2);
+    showToast(TEXT[lang].msgs[el.dataset.msg]);
+  };
+  el.addEventListener("click", trigger);
+  el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") trigger(); });
+});
+
+/* Ambient glowing golden fireflies drifting upward */
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const c = document.getElementById("magic");
+  const ctx = c.getContext("2d");
+  let w, h;
+  const fit = () => { w = c.width = innerWidth; h = c.height = innerHeight; };
+  fit(); addEventListener("resize", fit);
+  const count = innerWidth < 640 ? 22 : 42;
+  const dots = Array.from({ length: count }, () => ({
+    x: Math.random() * w,
+    y: Math.random() * h,
+    r: 1.5 + Math.random() * 3.2,
+    vy: 0.25 + Math.random() * 0.55,
+    ph: Math.random() * Math.PI * 2,
+    col: Math.random() < 0.7 ? "255,220,120" : (Math.random() < 0.5 ? "120,235,255" : "255,140,210")
+  }));
+  let t = 0;
+  function tick() {
+    ctx.clearRect(0, 0, w, h);
+    t += 0.02;
+    for (const d of dots) {
+      d.y -= d.vy;
+      d.x += Math.sin(t + d.ph) * 0.35;
+      if (d.y < -10) { d.y = h + 10; d.x = Math.random() * w; }
+      const alpha = 0.35 + 0.5 * (0.5 + 0.5 * Math.sin(t * 1.8 + d.ph));
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${d.col},${alpha.toFixed(2)})`;
+      ctx.shadowBlur = 12;
+      ctx.shadowColor = `rgba(${d.col},0.9)`;
+      ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
+</script>
+</body>
+</html>
